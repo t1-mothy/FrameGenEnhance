@@ -7,6 +7,12 @@ It uses the same frame generation engines as FrameGen, the capture
 card app: NVIDIA VFG (AI frame generation), AMD FSR Frame Generation, and FrameGen's own
 motion engines, which run on any DirectX 11 GPU.
 
+## Download
+
+Get `FrameGenEnhance-<version>-win64.zip` from [Releases](https://github.com/t1-mothy/FrameGenEnhance/releases),
+unzip it anywhere and run `FrameGenEnhance.exe` (no installation). It includes NVIDIA VFG and AMD
+FSR. The app isn't code-signed, so SmartScreen may warn: *More info › Run anyway*.
+
 ## Use it
 
 - `FrameGenEnhance.exe`: drop one or more videos on the window (or click it to pick files), choose
@@ -34,6 +40,10 @@ Optional runtimes (not in the repository):
 - AMD FSR: `.\tools\get_fidelityfx.ps1`.
 
 Self-test (needs a GPU): `build\framegen-enhance-cli.exe --check`.
+
+`.\package.ps1` builds the release download, `dist\FrameGenEnhance-<version>-win64.zip`, with
+whichever of those runtimes are present. GitHub Actions builds every push; its zip has FrameGen's
+own engines only.
 
 ## How it works
 
@@ -88,7 +98,7 @@ NVIDIA VFG blends nothing across the cut even in raw mode; it seems to detect cu
 
 - HDR (PQ / HLG) is converted to 8-bit standard range, so colours look flat. 10-bit output is planned.
 - Output is always MP4 (H.264 / HEVC), at the same picture size as the input.
-- No installer yet.
+- No installer: the download is a portable zip.
 
 ## Licence
 

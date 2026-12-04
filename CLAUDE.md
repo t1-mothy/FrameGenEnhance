@@ -20,6 +20,9 @@ See README.md for how it works and the measurements.
 - NVIDIA VFG: NVIDIA's four DLLs go in `third_party\nvvfx\runtime` (copied to `build\nvidia-vfx`), see docs/VFG.md.
   AMD FSR: `tools\get_fidelityfx.ps1` → `third_party\fidelityfx\bin` (copied to `build\amd-fsr`).
 
+- Release: `.\package.ps1` → `dist\FrameGenEnhance-<version>-win64.zip` (portable; bundles nvidia-vfx\
+  with the VC++ runtime, and amd-fsr\). Version is in CMakeLists.txt. Test the unzipped copy with `--check`.
+
 ## Rules
 - License is MIT. NVIDIA and AMD binaries are not committed (third_party/ is git-ignored).
 - Launching from a terminal must not steal keyboard focus.

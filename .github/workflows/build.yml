@@ -1,0 +1,20 @@
+name: build
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build FrameGen Enhance
+        shell: pwsh
+        run: .\build.ps1
+      - name: Package (without NVIDIA VFG and AMD FSR, whose runtimes aren't in the repository)
+        shell: pwsh
+        run: .\package.ps1 -NoBuild
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FrameGenEnhance-windows
+          path: dist/*.zip
